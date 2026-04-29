@@ -7,6 +7,7 @@
 
     <!-- MAIN -->
     <main class="grow py-5 px-4">
+        @include('layouts.components.alert')
         <h2 class="fw-bold text-primary text-center mb-1">Nuestros Productos</h2>
         <p class="text-secondary text-center mb-5">Encuentra lo que necesitas</p>
         <div class="d-flex justify-content-end mb-3">

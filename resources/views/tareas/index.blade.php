@@ -7,6 +7,7 @@
 
     <!-- MAIN -->
     <main class="grow py-5 px-4">
+         @include('layouts.components.alert')
         <h2 class="fw-bold text-primary text-center mb-1">Mis Tareas</h2>
         <p class="text-secondary text-center mb-4">Gestiona y organiza tus actividades</p>
 

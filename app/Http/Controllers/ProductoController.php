@@ -17,23 +17,15 @@ class ProductoController extends Controller
     }
 
     public function store(Request $request){
-        
-        $producto = new Productos;
-        $producto->titulo     = $request->titulo;
-        $producto->descripcion = $request->descripcion;
-        $producto->precio     = $request->precio;
-        $producto->imagen     = $request->imagen;
-        $producto->save();
+    $producto = new Productos;
+    $producto->titulo      = $request->titulo;
+    $producto->descripcion = $request->descripcion;
+    $producto->precio      = $request->precio;
+    $producto->imagen      = $request->imagen;
+    $producto->save();
 
-        /*$producto = new Productos;
-        $producto->titulo='SmartWatch';
-        $producto->descripcion='Reloj inteligente';
-        $producto->precio='789.00';
-        $producto->imagen='reloj.jpg';
-        $producto->save();*/
-
-        return redirect()->route('productos.index');
-    }
+    return redirect()->route('productos.index')->with('success', 'Producto creado correctamente.');  
+}
 
     public function edit($id){
         $producto = Productos::findOrFail($id);
@@ -41,20 +33,20 @@ class ProductoController extends Controller
     }
 
     public function update(Request $request, $id){
-        $producto = Productos::findOrFail($id);
-        $producto->titulo      = $request->titulo;
-        $producto->descripcion = $request->descripcion;
-        $producto->precio      = $request->precio;
-        $producto->imagen      = $request->imagen;
-        $producto->save();
+    $producto = Productos::findOrFail($id);
+    $producto->titulo      = $request->titulo;
+    $producto->descripcion = $request->descripcion;
+    $producto->precio      = $request->precio;
+    $producto->imagen      = $request->imagen;
+    $producto->save();
 
-        return redirect()->route('productos.index');
-    }
+    return redirect()->route('productos.index')->with('success', 'Producto actualizado correctamente.');  
+}
 
     public function destroy($id){
-        $producto = Productos::findOrFail($id);
-        $producto->delete();
+    $producto = Productos::findOrFail($id);
+    $producto->delete();
 
-        return redirect()->route('productos.index');
-    }
+    return redirect()->route('productos.index')->with('danger', 'Producto eliminado correctamente.'); 
+}
 }

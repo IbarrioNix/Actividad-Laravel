@@ -6,6 +6,7 @@
 @section('content')
 
     <main class="grow py-5 px-4 d-flex justify-content-center">
+        @include('layouts.components.alert')
 
         <div class="w-100" style="max-width: 500px;">
 
