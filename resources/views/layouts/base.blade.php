@@ -13,18 +13,7 @@
 
     @yield('content')
     
-    @yield('footer')
-    <!-- FOOTER -->
-    <footer class="footer-custom text-white text-center py-3 mt-auto">
-        <div class="d-flex justify-content-center gap-4 mb-1">
-            <a href="{{route('inicio')}}" class="text-white-50 text-decoration-none small">Inicio</a>
-            <a href="{{ route('productos.index') }}" class="text-white-50 text-decoration-none small">Productos</a>
-            <a href="{{ route('agenda.index') }}" class="text-white-50 text-decoration-none small">Agenda</a>
-            <a href="{{ route('contacto') }}" class="text-white-50 text-decoration-none small">Contacto</a>
-            <a href="{{ route('tarea.index') }}" class="text-white-50 text-decoration-none small">Tarea</a>
-        </div>
-        <p class="mb-0 small">&copy; 2025 <strong>Mario Alberto Ibarra</strong> — Proyecto Laravel</p>
-    </footer>
-
+    @include('layouts.partials.footer')
+    
 </body>
 </html>

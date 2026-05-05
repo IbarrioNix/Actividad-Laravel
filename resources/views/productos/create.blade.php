@@ -4,42 +4,69 @@
 @endsection
 
 @section('content')
- 
-    <main class="grow py-5 px-4 d-flex justify-content-center">
-        @include('layouts.components.alert')
-        <div class="w-100" style="max-width: 500px;">
-            
-            <h2 class="fw-bold text-primary text-center mb-1">Productos - Crear</h2>
-            <p class="text-secondary text-center mb-5">Pestaña para añadir productos</p>
+<main class="edit-main">
+    @include('layouts.components.alert')
 
-            <form action="{{ route('productos.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                <div class="mb-3">
-                    <label for="txtTitulo" class="form-label">Título</label>
-                    <input type="text" class="form-control" id="txtTitulo" name="titulo" placeholder="Título del producto">
-                </div>
+    <div class="edit-card">
 
-                <div class="mb-3">
-                    <label for="txtDesc" class="form-label">Descripción</label>
-                    <input type="text" class="form-control" id="txtDesc" name="descripcion" placeholder="Descripción del producto">
-                </div>
-                
-                <div class="mb-3">
-                    <label for="txtPrecio" class="form-label">Precio</label>
-                    <input type="number" step="0.01" min="0" class="form-control" id="txtPrecio" name="precio" placeholder="0.00">
-                </div>
-
-                <div class="mb-3">
-                    <label for="txtImagen" class="form-label">Imagen</label>
-                    <input type="text" class="form-control" id="txtImagen" name="imagen" placeholder="Imagen">                
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100">Guardar</button>
-            </form>
-
+        <div class="edit-card__icon">
+            <i class="bi bi-plus-lg"></i>
         </div>
 
-    </main>   
+        <h2 class="edit-card__title">Nuevo Producto</h2>
+        <p class="edit-card__sub">Completa los datos para agregar un producto</p>
+
+        <form action="{{ route('productos.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+
+            <div class="edit-field">
+                <label for="txtTitulo" class="edit-label">Título</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-tag edit-input-icon"></i>
+                    <input type="text" class="edit-input" id="txtTitulo" name="titulo"
+                           placeholder="Título del producto">
+                </div>
+            </div>
+
+            <div class="edit-field">
+                <label for="txtDesc" class="edit-label">Descripción</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-card-text edit-input-icon"></i>
+                    <input type="text" class="edit-input" id="txtDesc" name="descripcion"
+                           placeholder="Descripción del producto">
+                </div>
+            </div>
+
+            <div class="edit-field">
+                <label for="txtPrecio" class="edit-label">Precio</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-currency-dollar edit-input-icon"></i>
+                    <input type="number" step="0.01" min="0" class="edit-input" id="txtPrecio"
+                           name="precio" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="edit-field">
+                <label for="txtImagen" class="edit-label">Imagen</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-image edit-input-icon"></i>
+                    <input type="text" class="edit-input" id="txtImagen" name="imagen"
+                           placeholder="nombre-imagen.jpg">
+                </div>
+            </div>
+
+            <div class="edit-actions">
+                <a href="{{ route('productos.index') }}" class="btn-edit-cancel">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" class="btn-edit-save">
+                    <i class="bi bi-plus-lg"></i> Guardar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</main>
 @endsection
 
 @section('footer')
