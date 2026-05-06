@@ -428,3 +428,186 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(21, 101, 192, 0.4);
 }
+
+/* ===========================
+   TAREAS — Index
+=========================== */
+
+.tareas-main {
+    background-color: #eaf4fb;
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem 3rem;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Reutiliza .productos-hero y .btn-agregar del CSS anterior */
+
+.tareas-table-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(21, 101, 192, 0.10);
+    overflow: hidden;
+}
+
+.tareas-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Encabezado */
+.tareas-th {
+    background: linear-gradient(90deg, #1565c0, #1976d2);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tareas-th--num    { width: 48px; text-align: center; }
+.tareas-th--desc   { width: 45%; }
+.tareas-th--center { text-align: center; }
+
+/* Filas */
+.tareas-row {
+    border-bottom: 1px solid #f0f4f8;
+    transition: background 0.15s ease;
+}
+
+.tareas-row:last-child { border-bottom: none; }
+
+.tareas-row:hover { background: #f5f9ff; }
+
+.tareas-row--done { opacity: 0.72; }
+
+/* Celdas */
+.tareas-td {
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: #1a3a6b;
+    vertical-align: middle;
+}
+
+.tareas-td--num    { text-align: center; color: #90a4ae; font-weight: 600; }
+.tareas-td--title  { font-weight: 600; white-space: nowrap; }
+.tareas-td--desc   { color: #546e7a; font-size: 0.84rem; }
+.tareas-td--fecha  { white-space: nowrap; color: #546e7a; font-size: 0.84rem; }
+.tareas-td--actions { text-align: center; }
+
+/* Badges de estado */
+.tarea-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.tarea-badge--pending {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+.tarea-badge--done {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+/* Botones de acción en tabla */
+.tareas-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tarea-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    text-decoration: none;
+}
+
+.tarea-btn:hover { transform: translateY(-1px); filter: brightness(0.9); }
+
+.tarea-btn--edit   { background: #e8f0fe; color: #1565c0; }
+.tarea-btn--delete { background: #fde8e8; color: #c62828; }
+
+/* ===========================
+   TAREAS — Switch personalizado
+=========================== */
+
+.tarea-switch-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f5f9ff;
+    border: 1.5px solid #dce8f5;
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 1.1rem;
+}
+
+.tarea-switch-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1a3a6b;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Toggle switch CSS puro */
+.tarea-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.tarea-switch input { opacity: 0; width: 0; height: 0; }
+
+.tarea-switch__slider {
+    position: absolute;
+    inset: 0;
+    background: #dce8f5;
+    border-radius: 50px;
+    transition: background 0.2s ease;
+}
+
+.tarea-switch__slider::before {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease;
+}
+
+.tarea-switch input:checked + .tarea-switch__slider {
+    background: #1565c0;
+}
+
+.tarea-switch input:checked + .tarea-switch__slider::before {
+    transform: translateX(20px);
+}

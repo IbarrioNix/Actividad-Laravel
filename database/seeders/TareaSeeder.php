@@ -32,6 +32,6 @@ class TareaSeeder extends Seeder
             'atendido' => 0,
         ]);*/
 
-        Tarea::factory()->count(5)->create();
+        Tarea::factory()->count(2)->create();
     }
 }

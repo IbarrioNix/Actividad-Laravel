@@ -1,59 +1,74 @@
 @extends('layouts.base')
-
 @section('header')
 @endsection
 
 @section('content')
+<main class="edit-main">
+    @include('layouts.components.alert')
 
-    <main class="grow py-5 px-4 d-flex justify-content-center">
-        @include('layouts.components.alert')
+    <div class="edit-card">
+        <div class="edit-card__icon">
+            <i class="bi bi-pencil-square"></i>
+        </div>
+        <h2 class="edit-card__title">Editar Tarea</h2>
+        <p class="edit-card__sub">Modifica los datos de la tarea</p>
 
-        <div class="w-100" style="max-width: 500px;">
+        <form action="{{ route('tarea.update', $tarea->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-            <h2 class="fw-bold text-primary text-center mb-1">Mis Tareas - Editar</h2>
-            <p class="text-secondary text-center mb-5">Modifica los datos de la tarea</p>
-
-            <form action="{{ route('tarea.update', $tarea->id) }}" method="POST">
-                @csrf
-                @method('PUT')
-
-                <div class="mb-3">
-                    <label for="txtTitulo" class="form-label">Título</label>
-                    <input type="text" class="form-control" id="txtTitulo" name="titulo"
-                           value="{{ $tarea->titulo }}" placeholder="Título">
+            <div class="edit-field">
+                <label for="txtTitulo" class="edit-label">Título</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-check2-square edit-input-icon"></i>
+                    <input type="text" class="edit-input" id="txtTitulo"
+                           name="titulo" value="{{ $tarea->titulo }}"
+                           placeholder="Título de la tarea">
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label for="txtDesc" class="form-label">Descripción</label>
-                    <input type="text" class="form-control" id="txtDesc" name="descripcion"
-                           value="{{ $tarea->descripcion }}" placeholder="Descripción">
+            <div class="edit-field">
+                <label for="txtDesc" class="edit-label">Descripción</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-card-text edit-input-icon"></i>
+                    <input type="text" class="edit-input" id="txtDesc"
+                           name="descripcion" value="{{ $tarea->descripcion }}"
+                           placeholder="Descripción de la tarea">
                 </div>
+            </div>
 
-                <div class="mb-3">
-                    <label for="txtDate" class="form-label">Fecha</label>
-                    <input type="date" class="form-control" id="txtDate" name="fecha"
-                           value="{{ $tarea->fecha }}">
+            <div class="edit-field">
+                <label for="txtDate" class="edit-label">Fecha</label>
+                <div class="edit-input-wrap">
+                    <i class="bi bi-calendar3 edit-input-icon"></i>
+                    <input type="date" class="edit-input" id="txtDate"
+                           name="fecha" value="{{ $tarea->fecha }}">
                 </div>
+            </div>
 
-                <div class="form-check form-switch mb-4">
-                    <input class="form-check-input" type="checkbox" role="switch"
+            <div class="tarea-switch-wrap">
+                <label class="tarea-switch-label" for="switchCheckDefault">
+                    <i class="bi bi-check-circle"></i> Atendido
+                </label>
+                <label class="tarea-switch">
+                    <input type="checkbox" role="switch"
                            id="switchCheckDefault" name="atendido"
                            {{ $tarea->atendido ? 'checked' : '' }}>
-                    <label class="form-check-label" for="switchCheckDefault">Atendido</label>
-                </div>
+                    <span class="tarea-switch__slider"></span>
+                </label>
+            </div>
 
-                <div class="d-flex gap-2">
-                    <a href="{{ route('tarea.index') }}" class="btn btn-outline-secondary w-50">Cancelar</a>
-                    <button type="submit" class="btn btn-primary w-50">Guardar cambios</button>
-                </div>
-
-            </form>
-
-        </div>
-
-    </main>
-
+            <div class="edit-actions">
+                <a href="{{ route('tarea.index') }}" class="btn-edit-cancel">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" class="btn-edit-save">
+                    <i class="bi bi-check-lg"></i> Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
 @endsection
-
 @section('footer')
 @endsection

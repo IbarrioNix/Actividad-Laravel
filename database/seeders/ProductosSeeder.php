@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 use App\Models\Productos;
 
-
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,11 +13,13 @@ class ProductosSeeder extends Seeder
      */
     public function run(): void
     {
-        Productos::create([
+       /* Productos::create([
             'titulo' => 'Celular',
             'descripcion' => 'Celular chido',
             'precio' => 500,
             'imagen' => 'celular.jpg',
-        ]);
+        ]);*/
+
+        Productos::factory()->count(2)->create();
     }
 }
